@@ -125,7 +125,7 @@ fun DailyAyetHadisDialog(
                             lineHeight = 32.sp
                         )
                         Text(
-                            text = "\"${wisdom.ayetMeali}\"",
+                            text = wisdom.ayetMeali,
                             fontSize = 15.sp,
                             color = SoftWhite,
                             lineHeight = 22.sp
@@ -157,4 +157,40 @@ fun DailyAyetHadisDialog(
                             letterSpacing = 1.2.sp
                         )
                         Text(
-                            text = "\"${wisdom.
+                            text = wisdom.hadisText,
+                            fontSize = 15.sp,
+                            color = SoftWhite,
+                            lineHeight = 22.sp
+                        )
+                        Text(
+                            text = "Kaynak: ${wisdom.hadisSource}",
+                            fontSize = 12.sp,
+                            color = MutedSlate,
+                            fontStyle = FontStyle.Italic
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Button(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = GoldAccent,
+                        contentColor = Color.Black
+                    )
+                ) {
+                    Text(
+                        text = "Devam Et",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
+                    )
+                }
+            }
+        }
+    }
+}
