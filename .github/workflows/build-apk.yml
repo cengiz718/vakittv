@@ -19,19 +19,18 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK Kur
-        uses: android-actions/setup-android@v3
-
       - name: Gradle 8.9 Kur
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Debug APK Derle
-        run: gradle assembleDebug --no-daemon
+        run: |
+          if [ -f "VakitTV/build.gradle.kts" ]; then cd VakitTV; fi
+          gradle assembleDebug --no-daemon
 
       - name: APK Dosyasini Yukle
         uses: actions/upload-artifact@v4
         with:
           name: VakitTV-Pro-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
