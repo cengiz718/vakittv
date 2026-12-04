@@ -16,6 +16,8 @@ import com.vakittv.app.data.prayer.PrayerTimesRepository
 import com.vakittv.app.data.preferences.AppPreferences
 import com.vakittv.app.data.preferences.UserSettings
 import com.vakittv.app.data.repository.StreamRepository
+import com.vakittv.app.data.update.AppUpdateChecker
+import com.vakittv.app.data.update.AppUpdateInfo
 import com.vakittv.app.player.PlayerUiState
 import com.vakittv.app.player.StreamPlayerManager
 import com.vakittv.app.prayer.EzanScheduler
@@ -61,6 +63,8 @@ class VakitViewModel(application: Application) : AndroidViewModel(application) {
     val prayerTimes: StateFlow<PrayerTimesDay?> = _prayerTimes
 
     private val _showDailyDialog = MutableStateFlow(false)
+    private val _updateInfo = MutableStateFlow<AppUpdateInfo?>(null)
+    val updateInfo: StateFlow<AppUpdateInfo?> = _updateInfo
     val showDailyDialog: StateFlow<Boolean> = _showDailyDialog
 
     val todayWisdom: DailyWisdom = DailyIslamicContent.getTodayWisdom()
@@ -69,6 +73,17 @@ class VakitViewModel(application: Application) : AndroidViewModel(application) {
         checkDailyPopupOnLaunch()
         refreshOnlineChannels()
         refreshPrayerTimes()
+        checkAppUpdate()
+    }
+
+    private fun checkAppUpdate() {
+        viewModelScope.launch {
+            _updateInfo.value = AppUpdateChecker.checkForUpdate(getApplication())
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        _updateInfo.value = null
     }
 
     private fun checkDailyPopupOnLaunch() {
@@ -175,12 +190,34 @@ class VakitViewModel(application: Application) : AndroidViewModel(application) {
     fun updateUseGps(enabled: Boolean) = viewModelScope.launch {
         prefs.updateUseGps(enabled)
         refreshPrayerTimes()
+        checkAppUpdate()
+    }
+
+    private fun checkAppUpdate() {
+        viewModelScope.launch {
+            _updateInfo.value = AppUpdateChecker.checkForUpdate(getApplication())
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        _updateInfo.value = null
     }
 
     fun updateManualCity(city: String) = viewModelScope.launch {
         prefs.updateManualCity(city)
         prefs.updateUseGps(false)
         refreshPrayerTimes()
+        checkAppUpdate()
+    }
+
+    private fun checkAppUpdate() {
+        viewModelScope.launch {
+            _updateInfo.value = AppUpdateChecker.checkForUpdate(getApplication())
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        _updateInfo.value = null
     }
 
     fun updateDailyPopupEnabled(enabled: Boolean) = viewModelScope.launch {

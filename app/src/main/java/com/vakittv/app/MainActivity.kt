@@ -3,6 +3,8 @@ package com.vakittv.app
 import android.Manifest
 import android.app.UiModeManager
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
@@ -42,6 +44,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.vakittv.app.data.model.ChannelCategory
 import com.vakittv.app.ui.VakitViewModel
 import com.vakittv.app.ui.components.DailyAyetHadisDialog
+import com.vakittv.app.ui.components.UpdateAvailableDialog
 import com.vakittv.app.ui.screens.ChannelsScreen
 import com.vakittv.app.ui.screens.HomeScreen
 import com.vakittv.app.ui.screens.PlayerScreen
@@ -79,6 +82,7 @@ class MainActivity : ComponentActivity() {
                 val playerState by vm.playerState.collectAsState()
                 val prayerTimes by vm.prayerTimes.collectAsState()
                 val showDailyDialog by vm.showDailyDialog.collectAsState()
+                val updateInfo by vm.updateInfo.collectAsState()
 
                 var currentTab by remember { mutableStateOf(AppTab.HOME) }
                 var selectedCategory by remember { mutableStateOf(ChannelCategory.ALL) }
@@ -99,6 +103,20 @@ class MainActivity : ComponentActivity() {
 
                 val nextPrayerPair = remember(prayerTimes) {
                     prayerTimes?.let { vm.prayerRepo.getNextPrayerInfo(it) }
+                }
+
+                if (updateInfo != null) {
+                    UpdateAvailableDialog(
+                        updateInfo = updateInfo!!,
+                        onUpdateClick = {
+                            val url = updateInfo!!.downloadUrl
+                            vm.dismissUpdateDialog()
+                            runCatching {
+                                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            }
+                        },
+                        onDismiss = vm::dismissUpdateDialog
+                    )
                 }
 
                 if (showDailyDialog) {
