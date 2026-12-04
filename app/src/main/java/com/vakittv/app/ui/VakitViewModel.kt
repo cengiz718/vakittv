@@ -190,34 +190,12 @@ class VakitViewModel(application: Application) : AndroidViewModel(application) {
     fun updateUseGps(enabled: Boolean) = viewModelScope.launch {
         prefs.updateUseGps(enabled)
         refreshPrayerTimes()
-        checkAppUpdate()
-    }
-
-    private fun checkAppUpdate() {
-        viewModelScope.launch {
-            _updateInfo.value = AppUpdateChecker.checkForUpdate(getApplication())
-        }
-    }
-
-    fun dismissUpdateDialog() {
-        _updateInfo.value = null
     }
 
     fun updateManualCity(city: String) = viewModelScope.launch {
         prefs.updateManualCity(city)
         prefs.updateUseGps(false)
         refreshPrayerTimes()
-        checkAppUpdate()
-    }
-
-    private fun checkAppUpdate() {
-        viewModelScope.launch {
-            _updateInfo.value = AppUpdateChecker.checkForUpdate(getApplication())
-        }
-    }
-
-    fun dismissUpdateDialog() {
-        _updateInfo.value = null
     }
 
     fun updateDailyPopupEnabled(enabled: Boolean) = viewModelScope.launch {
